@@ -77,7 +77,7 @@ check:'M5 12l5 5 9-10', warn:'M12 3l10 18H2z M12 10v5 M12 18h.01', chev:'M9 5l7 
 search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4', bookmark:'M6 3h12v18l-6-4-6 4z',
 gift:'M20 12v9H4v-9 M2 7h20v5H2z M12 21V7', bldg:'M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-5h6v5'
 };
-I.chome=I.home;
+I.chome=I.home;I.ws='M4 19h16 M6 15l4-4 3 3 5-6';
 const ic=(d,size,color,sw,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="${color||'currentColor'}" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const logo=(p1)=>`<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="32" cy="25" r="11" fill="${p1}"/><circle cx="67" cy="17" r="12" fill="${MINT}"/><path d="M14 90 V58 Q14 41 33 40 L53 40 Q43 47 41 57 V77 Z" fill="${p1}"/><path d="M53 40 L63 35 Q86 37 86 57 V90 L62 77 V58 Q61 49 53 40 Z" fill="${MINT}"/></svg>`;
 
@@ -86,7 +86,8 @@ ja:{sub:'試作',
 tabs:{home:'ホーム',jobs:'募集',record:'実績',talk:'相談',me:'マイページ',chome:'ホーム',cposts:'掲載',crecord:'実績票',cbill:'請求'},
 heads:{jobs:['会員企業から','WS・インターンを探す'],record:['企業が確認した','あなたの実績票'],talk:['ひとりで悩まない','先輩に相談する'],me:['設定','マイページ'],chome:['企業画面','あおば食品さま'],cposts:['企業画面','掲載中の募集'],crecord:['企業画面','実績票を入力'],cbill:['企業画面','請求書']},
 heroKicker:'こんにちは、ジウさん',heroToggle:'上の部分を開閉',heroClose:'閉じる',heroOpen:'開く',heroLabel:'就職までのステップ',heroChip:'いまは有給インターン中',qa:['募集','相談','実績票','修了証'],
-prepTitle:'就職への準備',allSteps:'すべてのステップ',nextStepK:'次のステップ',nextStep:'実績票を受け取って、<br>面接の準備へ',
+expTitle:'あなたの経験',expSub:'順番は自由。どこからでも始められます',nextStepK:'おすすめの次の一歩',nextStep:'インターンの実績票を受け取って、面接の準備へ',
+exp:[['people','交流会','参加 1回','done','go:meet'],['ws','ワークショップ','参加 1回','done','go:ws'],['bldg','有給インターン','いま参加中','now','go:intern'],['talk','先輩の模擬面接','いつでも予約できます','open','tab:talk']],
 steps:['交流会','WS','インターン','実績票','面接','入社'],
 hoursTitle:'今週の勤務時間',intern:'インターン',pt:'アルバイト',left:'上限まで',
 ok:'このままで大丈夫です。週28時間の内側におさまっています',near:'あと{n}時間で週28時間に届きます。シフトを入れる前に確認しましょう',over:'週28時間を{n}時間こえてしまいます。このシフトは入れないでください',
@@ -119,7 +120,8 @@ ko:{sub:'시제품',
 tabs:{home:'홈',jobs:'모집',record:'실적',talk:'상담',me:'마이페이지',chome:'홈',cposts:'게재',crecord:'실적표',cbill:'청구'},
 heads:{jobs:['회원 기업에서','워크숍·인턴 찾기'],record:['기업이 확인한','나의 실적표'],talk:['혼자 고민하지 말고','선배에게 상담하기'],me:['설정','마이페이지'],chome:['기업 화면','아오바 식품 님'],cposts:['기업 화면','게재 중인 모집'],crecord:['기업 화면','실적표 입력'],cbill:['기업 화면','청구서']},
 heroKicker:'안녕하세요, 지우 님',heroToggle:'위 영역 열고 닫기',heroClose:'접기',heroOpen:'펼치기',heroLabel:'취업까지의 단계',heroChip:'지금은 유급 인턴 중',qa:['모집','상담','실적표','수료증'],
-prepTitle:'취업 준비',allSteps:'모든 단계',nextStepK:'다음 단계',nextStep:'실적표를 받고<br>면접 준비로',
+expTitle:'나의 경험',expSub:'순서는 자유. 어디서든 시작할 수 있어요',nextStepK:'추천하는 다음 한 걸음',nextStep:'인턴 실적표를 받고 면접 준비로',
+exp:[['people','교류회','참가 1회','done','go:meet'],['ws','워크숍','참가 1회','done','go:ws'],['bldg','유급 인턴','지금 참가 중','now','go:intern'],['talk','선배 모의면접','언제든 예약 가능','open','tab:talk']],
 steps:['교류회','워크숍','인턴','실적표','면접','입사'],
 hoursTitle:'이번 주 근무 시간',intern:'인턴',pt:'아르바이트',left:'상한까지',
 ok:'괜찮아요. 주 28시간 안에 들어와 있어요',near:'주 28시간까지 {n}시간 남았어요. 시프트를 넣기 전에 확인하세요',over:'주 28시간을 {n}시간 넘어요. 이 시프트는 넣지 마세요',
@@ -187,18 +189,20 @@ function header(t){
 }
 
 function home(t){
-  const steps=t.steps.map((l,i)=>`<span style="font-size:9px;color:${i===2?TERRA:i<2?TEAL:'#6B7A78'};font-weight:${i<=2?700:500}">${l}</span>`).join('');
   const total=18+S.pt,cap=Math.max(28,total),C=2*Math.PI*48,a=18/cap*C,b=S.pt/cap*C,ptc=total>28?TERRA:'#7CC4AE';
   let at,ab,af;
   if(total>28){at=t.over.replace('{n}',total-28);ab=TERRA;af='#fff'}else if(total>=26){at=t.near.replace('{n}',28-total);ab='#F5C842';af='#173332'}else{at=t.ok;ab='#DDF1EA';af=TEAL}
   const evs=[['#DDF1EA',TEAL,I.talk],['#FCEDB8','#5B4300',I.cal],['#FBE6DA','#9A4320',I.people]];
-  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="h16">${t.prepTitle}</span><button class="link" data-act="noop">${t.allSteps}</button></div>
-  <button data-act="tab:record" class="col" style="border:0;background:#fff;border-radius:18px;padding:16px;gap:12px;text-align:left">
-  <span class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;width:100%"><span class="col" style="gap:4px">
-  <span style="font-size:11px;font-weight:700;color:${TEAL}">${t.nextStepK}</span><span style="font-size:18px;font-weight:900;line-height:1.35">${t.nextStep}</span></span>
-  <span style="width:52px;height:52px;border-radius:16px;background:#DDF1EA;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic(I.record,26,TEAL)}</span></span>
-  <span class="row" style="gap:10px;width:100%"><span style="flex:1;height:8px;border-radius:999px;background:#EFE8DA;overflow:hidden;display:flex"><span style="width:50%;background:${TEAL};border-radius:999px"></span></span><span class="muted" style="font-size:12px;font-weight:700">3/6</span></span>
-  <span class="row" style="justify-content:space-between;width:100%">${steps}</span></button></div>
+  const tst={done:['#DDF1EA',TEAL,I.check,TEAL],now:['#F5C842','#173332',I.warn,TERRA],open:['#fff','#6B7A78','M12 5v14 M5 12h14','#5A6B69']};
+  const tiles=t.exp.map(e=>{const st=tst[e[3]];return `<button data-act="${e[4]}" class="col" style="border:0;background:#fff;border-radius:18px;padding:14px;gap:10px;text-align:left;${e[3]==='open'?'outline:1.5px dashed #D6CDBD;outline-offset:-1.5px;':''}">
+  <span class="row" style="justify-content:space-between;width:100%"><span style="width:38px;height:38px;border-radius:12px;background:#F6F2EB;display:flex;align-items:center;justify-content:center">${ic(I[e[0]],20,TEAL)}</span>
+  <span style="width:22px;height:22px;border-radius:50%;background:${st[0]};color:${st[1]};display:flex;align-items:center;justify-content:center;${e[3]==='open'?'border:1.5px solid #D6CDBD;':''}">${e[3]==='now'?'<span style="width:8px;height:8px;border-radius:50%;background:#173332"></span>':ic(st[2],12,'currentColor',3)}</span></span>
+  <span style="font-size:14px;font-weight:700;color:#173332">${e[1]}</span><span style="font-size:11px;font-weight:700;color:${st[3]}">${e[2]}</span></button>`}).join('');
+  return `<div class="card"><div class="col" style="gap:3px"><span class="h16">${t.expTitle}</span><span class="muted" style="font-size:12px">${t.expSub}</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${tiles}</div>
+  <button data-act="tab:record" class="row" style="border:0;background:${TEAL};border-radius:18px;padding:14px 16px;gap:12px;text-align:left">
+  <span class="col" style="flex:1;gap:3px"><span style="font-size:11px;font-weight:700;color:${MINT}">${t.nextStepK}</span><span style="font-size:14px;font-weight:700;color:${CREAM};line-height:1.45">${t.nextStep}</span></span>
+  <span style="width:32px;height:32px;border-radius:50%;background:#13696C;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic(I.chev,16,CREAM,2.5)}</span></button></div>
   <div class="card" style="gap:14px"><span class="h16">${t.hoursTitle}</span>
   <div class="row" style="gap:18px"><div style="position:relative;width:112px;height:112px;flex-shrink:0">
   <svg width="112" height="112" viewBox="0 0 116 116"><circle cx="58" cy="58" r="48" fill="none" stroke="#E6DECF" stroke-width="12"/>
@@ -362,6 +366,7 @@ app.addEventListener('click',e=>{
     case 'hero':setHero(!S.heroOpen);return;
     case 'lang':S.lang=v;break;
     case 'tab':S.tab=v;break;
+    case 'go':S.tab='jobs';S.filter=v;break;
     case 'filter':S.filter=v;break;
     case 'save':S.saved[v]=!S.saved[v];break;
     case 'open':if(S.applied[v])S.applied[v]=false;else{S.sheet=v;S.sheetStep='confirm'}break;
