@@ -42,7 +42,10 @@ header.hero{transition:padding .3s}#app.hc header.hero{padding-bottom:16px}
 .link{border:0;background:none;color:#0B5356;font-size:12px;font-weight:700;padding:4px 0}
 .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;color:#0B5356}
 nav{flex-shrink:0;display:flex;background:#fff;border-top:1px solid #ECE5D9;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
-nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}
+nav button{position:relative;flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}
+.bub{max-width:78%;padding:10px 13px;font-size:13.5px;line-height:1.55;border-radius:18px;white-space:pre-wrap;word-break:break-word}
+.dot{width:6px;height:6px;border-radius:50%;background:#8FA6A3;animation:blink 1s infinite}@keyframes blink{50%{opacity:.25}}
+.cal button{border:0;background:none;padding:0}
 nav .ic{display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:999px}
 nav .lb{font-size:10px}
 .toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#083F40;color:#FDF3E4;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 10px 24px rgba(8,63,64,.35);animation:tin .25s ease}
@@ -77,15 +80,15 @@ check:'M5 12l5 5 9-10', warn:'M12 3l10 18H2z M12 10v5 M12 18h.01', chev:'M9 5l7 
 search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4', bookmark:'M6 3h12v18l-6-4-6 4z',
 gift:'M20 12v9H4v-9 M2 7h20v5H2z M12 21V7', bldg:'M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-5h6v5'
 };
-I.chome=I.home;I.ws='M4 19h16 M6 15l4-4 3 3 5-6';
+I.chome=I.home;I.cchat=I.talk;I.back='M15 5l-7 7 7 7';I.sendI='M4 12l16-8-6 16-2-7z';I.ws='M4 19h16 M6 15l4-4 3 3 5-6';
 const ic=(d,size,color,sw,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="${color||'currentColor'}" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const logo=(p1)=>`<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="32" cy="25" r="11" fill="${p1}"/><circle cx="67" cy="17" r="12" fill="${MINT}"/><path d="M14 90 V58 Q14 41 33 40 L53 40 Q43 47 41 57 V77 Z" fill="${p1}"/><path d="M53 40 L63 35 Q86 37 86 57 V90 L62 77 V58 Q61 49 53 40 Z" fill="${MINT}"/></svg>`;
 
 const D={
 ja:{sub:'試作',
-tabs:{home:'ホーム',jobs:'募集',record:'実績',talk:'相談',me:'マイページ',chome:'ホーム',cposts:'掲載',crecord:'実績票',cbill:'請求'},
-heads:{jobs:['会員企業から','WS・インターンを探す'],record:['企業が確認した','あなたの実績票'],talk:['ひとりで悩まない','先輩に相談する'],me:['設定','マイページ'],chome:['企業画面','あおば食品さま'],cposts:['企業画面','掲載中の募集'],crecord:['企業画面','実績票を入力'],cbill:['企業画面','請求書']},
-heroKicker:'こんにちは、ジウさん',heroToggle:'上の部分を開閉',heroClose:'閉じる',heroOpen:'開く',heroLabel:'就職までのステップ',heroChip:'いまは有給インターン中',qa:['募集','相談','実績票','修了証'],
+tabs:{home:'ホーム',jobs:'募集',record:'実績',talk:'チャット',me:'マイページ',chome:'ホーム',cposts:'掲載',cchat:'チャット',crecord:'実績票',cbill:'請求'},
+heads:{jobs:['会員企業から','WS・インターンを探す'],record:['企業が確認した','あなたの実績票'],talk:['気になることは直接聞ける','チャット'],cchat:['企業画面','学生とのチャット'],me:['設定','マイページ'],chome:['企業画面','あおば食品さま'],cposts:['企業画面','掲載中の募集'],crecord:['企業画面','実績票を入力'],cbill:['企業画面','請求書']},
+heroKicker:'こんにちは、ジウさん',heroToggle:'上の部分を開閉',heroClose:'閉じる',heroOpen:'開く',heroLabel:'就職までのステップ',heroChip:'いまは有給インターン中',qa:['募集','チャット','実績票','修了証'],
 expTitle:'あなたの経験',expSub:'順番は自由。どこからでも始められます',nextStepK:'おすすめの次の一歩',nextStep:'インターンの実績票を受け取って、面接の準備へ',
 exp:[['people','交流会','参加 1回','done','go:meet'],['ws','ワークショップ','参加 1回','done','go:ws'],['bldg','有給インターン','いま参加中','now','go:intern'],['talk','先輩の模擬面接','いつでも予約できます','open','tab:talk']],
 steps:['交流会','WS','インターン','実績票','面接','入社'],
@@ -93,6 +96,16 @@ hoursTitle:'今週の勤務時間',intern:'インターン',pt:'アルバイト'
 ok:'このままで大丈夫です。週28時間の内側におさまっています',near:'あと{n}時間で週28時間に届きます。シフトを入れる前に確認しましょう',over:'週28時間を{n}時間こえてしまいます。このシフトは入れないでください',
 addShift:'アルバイトを4時間入れてみる（デモ）',reset:'元に戻す',nextTitle:'次の予定',seeAll:'すべて見る',
 ev:[['先輩','先輩と模擬面接','12/9（水）19:00 ・ オンライン'],['WS','店舗の売上データを読む','12/12（土）13:00 ・ 品川'],['交流会','先輩・企業の社員と話す会','12/15（火）18:30 ・ 渋谷']],
+calTitle:'カレンダー',calNote:'応募・予約すると、自動でカレンダーに入ります',noEv:'この日の予定はありません',ym:'{y}年{m}月',wd:['日','月','火','水','木','金','土'],
+evBase:[[12,9,'19:00','先輩と模擬面接（オンライン）','talk'],[12,12,'13:00','WS「店舗の売上データを読む」','ws'],[12,22,'10:00','あおば食品 インターン 出社','intern'],[1,8,'15:00','つばさ精工 インターン面談','intern']],
+slots:[[12,10,'19:00'],[12,11,'20:00'],[12,16,'19:30']],mockWith:'{n}と模擬面接',
+chatIntro:'気になることは、企業の担当者に直接聞けます。細かい質問ほど、ここで解決しましょう',coChats:'企業とのチャット',senpaiSec:'先輩に相談する',ask:'質問する',eta:'ふだん1日以内に返信',typing:'入力中',inputPh:'メッセージを入力',sendL:'送信',youL:'あなた：',
+th:{c1:['あおば食品','採用担当'],c2:['さくらホテルズ','人事部'],c3:['つばさ精工','営業部 マネージャー'],k1:['ジウ','WS（12/19）応募 ・ 韓国出身'],k2:['ミン','インターン応募 ・ ベトナム出身']},
+msg:{c1_0:'12/19のWSにご応募ありがとうございます！当日お会いできるのを楽しみにしています。',c1_1:'服装は私服でも大丈夫ですか？',c1_2:'はい、私服で大丈夫です。動きやすい服装でどうぞ！',c2_0:'インターン募集を見てくださりありがとうございます。気になることは何でも聞いてください。',c3_0:'実績票の確認が終わりました。2月からのインターンも、よければご検討ください。',k2_0:'はじめまして。インターンは週2日からでも応募できますか？',x_0:'メッセージありがとうございます。気になることがあれば、気軽に聞いてください。'},
+sQ:['週何日から働けますか？','日本語はどのくらい必要ですか？','留学生の先輩は働いていますか？','服装や持ち物は？'],
+cR:['週2日・1日4時間から大丈夫です。テスト期間はお休みもできますよ。','日常会話レベル（N2目安）で大丈夫です。わからない言葉は、その場で聞いてください。','はい、ベトナム出身とネパール出身の先輩が働いています！','私服で大丈夫です。筆記用具だけお持ちください。'],
+cGen:'ご質問ありがとうございます。担当者が確認して、改めてお返事しますね。',
+cQ:['はい、週2日から大丈夫です','一度オンラインでお話ししませんか？','日本語は日常会話レベルで大丈夫です'],sR:'ありがとうございます！よろしくお願いします。',
 fbInitial:'あ',fbTitle:'新しいフィードバック',fbFrom:'あおば食品・売場チーム',good:'良かったところ',goodT:'報告が早く、表が見やすい',improve:'改善できること',improveT:'結論を先に言うと、もっと伝わる',
 search:'会社名・職種で探す',resN:'{n}件の募集（会員企業）',filters:['すべて','交流会','WS','インターン'],jobsNote:'職業紹介の許可を取るまでは、各企業の応募ページへご案内します。',
 apply:'応募する',applied:'応募済み',paid:'有給',recTag:'実績票に残る',free:'無料',
@@ -130,9 +143,9 @@ jobs:[
 ['j12','intern','ことのはデジタル','こ','韓国市場向けマーケティングの補助','2月〜 ・ 週3日','渋谷',['paid','rec']],
 ['j13','intern','あおば食品','あ','売場づくりのアシスタント','1月〜 ・ 週3日','品川',['paid','rec']]]},
 ko:{sub:'시제품',
-tabs:{home:'홈',jobs:'모집',record:'실적',talk:'상담',me:'마이페이지',chome:'홈',cposts:'게재',crecord:'실적표',cbill:'청구'},
-heads:{jobs:['회원 기업에서','워크숍·인턴 찾기'],record:['기업이 확인한','나의 실적표'],talk:['혼자 고민하지 말고','선배에게 상담하기'],me:['설정','마이페이지'],chome:['기업 화면','아오바 식품 님'],cposts:['기업 화면','게재 중인 모집'],crecord:['기업 화면','실적표 입력'],cbill:['기업 화면','청구서']},
-heroKicker:'안녕하세요, 지우 님',heroToggle:'위 영역 열고 닫기',heroClose:'접기',heroOpen:'펼치기',heroLabel:'취업까지의 단계',heroChip:'지금은 유급 인턴 중',qa:['모집','상담','실적표','수료증'],
+tabs:{home:'홈',jobs:'모집',record:'실적',talk:'채팅',me:'마이페이지',chome:'홈',cposts:'게재',cchat:'채팅',crecord:'실적표',cbill:'청구'},
+heads:{jobs:['회원 기업에서','워크숍·인턴 찾기'],record:['기업이 확인한','나의 실적표'],talk:['궁금한 건 직접 물어보세요','채팅'],cchat:['기업 화면','학생과의 채팅'],me:['설정','마이페이지'],chome:['기업 화면','아오바 식품 님'],cposts:['기업 화면','게재 중인 모집'],crecord:['기업 화면','실적표 입력'],cbill:['기업 화면','청구서']},
+heroKicker:'안녕하세요, 지우 님',heroToggle:'위 영역 열고 닫기',heroClose:'접기',heroOpen:'펼치기',heroLabel:'취업까지의 단계',heroChip:'지금은 유급 인턴 중',qa:['모집','채팅','실적표','수료증'],
 expTitle:'나의 경험',expSub:'순서는 자유. 어디서든 시작할 수 있어요',nextStepK:'추천하는 다음 한 걸음',nextStep:'인턴 실적표를 받고 면접 준비로',
 exp:[['people','교류회','참가 1회','done','go:meet'],['ws','워크숍','참가 1회','done','go:ws'],['bldg','유급 인턴','지금 참가 중','now','go:intern'],['talk','선배 모의면접','언제든 예약 가능','open','tab:talk']],
 steps:['교류회','워크숍','인턴','실적표','면접','입사'],
@@ -140,6 +153,16 @@ hoursTitle:'이번 주 근무 시간',intern:'인턴',pt:'아르바이트',left:
 ok:'괜찮아요. 주 28시간 안에 들어와 있어요',near:'주 28시간까지 {n}시간 남았어요. 시프트를 넣기 전에 확인하세요',over:'주 28시간을 {n}시간 넘어요. 이 시프트는 넣지 마세요',
 addShift:'아르바이트 4시간 넣어 보기 (데모)',reset:'되돌리기',nextTitle:'다음 일정',seeAll:'모두 보기',
 ev:[['선배','선배와 모의면접','12/9(수) 19:00 · 온라인'],['워크숍','매장 매출 데이터 읽기','12/12(토) 13:00 · 시나가와'],['교류회','선배·기업 사원과 이야기하는 모임','12/15(화) 18:30 · 시부야']],
+calTitle:'캘린더',calNote:'지원·예약하면 자동으로 캘린더에 들어가요',noEv:'이 날은 일정이 없어요',ym:'{y}년 {m}월',wd:['일','월','화','수','목','금','토'],
+evBase:[[12,9,'19:00','선배와 모의면접 (온라인)','talk'],[12,12,'13:00','워크숍 「매장 매출 데이터 읽기」','ws'],[12,22,'10:00','아오바 식품 인턴 출근','intern'],[1,8,'15:00','쓰바사 정공 인턴 면담','intern']],
+slots:[[12,10,'19:00'],[12,11,'20:00'],[12,16,'19:30']],mockWith:'{n}와 모의면접',
+chatIntro:'궁금한 건 기업 담당자에게 직접 물어볼 수 있어요. 사소한 질문일수록 여기서 해결하세요',coChats:'기업과의 채팅',senpaiSec:'선배에게 상담하기',ask:'질문하기',eta:'보통 하루 안에 답장',typing:'입력 중',inputPh:'메시지 입력',sendL:'보내기',youL:'나: ',
+th:{c1:['아오바 식품','채용 담당'],c2:['사쿠라 호텔즈','인사부'],c3:['쓰바사 정공','영업부 매니저'],k1:['지우','워크숍(12/19) 지원 · 한국 출신'],k2:['민','인턴 지원 · 베트남 출신']},
+msg:{c1_0:'12/19 워크숍에 지원해 주셔서 감사합니다! 당일 만나기를 기대하고 있어요.',c1_1:'복장은 사복이어도 괜찮을까요?',c1_2:'네, 사복이면 괜찮아요. 편한 복장으로 오세요!',c2_0:'인턴 모집을 봐 주셔서 감사합니다. 궁금한 건 뭐든 물어보세요.',c3_0:'실적표 확인이 끝났어요. 2월부터의 인턴도 괜찮으시면 검토해 주세요.',k2_0:'처음 뵙겠습니다. 인턴은 주 2일부터도 지원할 수 있나요?',x_0:'메시지 감사합니다. 궁금한 점이 있으면 편하게 물어보세요.'},
+sQ:['주 며칠부터 일할 수 있나요?','일본어는 어느 정도 필요한가요?','유학생 선배가 일하고 있나요?','복장이나 준비물은?'],
+cR:['주 2일, 하루 4시간부터 괜찮아요. 시험 기간에는 쉴 수도 있어요.','일상회화 수준(N2 정도)이면 괜찮아요. 모르는 말은 그 자리에서 물어보세요.','네, 베트남 출신과 네팔 출신 선배가 일하고 있어요!','사복이면 괜찮아요. 필기도구만 챙겨 오세요.'],
+cGen:'질문 감사합니다. 담당자가 확인하고 다시 답장 드릴게요.',
+cQ:['네, 주 2일부터 괜찮아요','한번 온라인으로 이야기해 볼까요?','일본어는 일상회화 수준이면 괜찮아요'],sR:'감사합니다! 잘 부탁드립니다.',
 fbInitial:'아',fbTitle:'새 피드백',fbFrom:'아오바 식품 · 매장팀',good:'좋았던 점',goodT:'보고가 빠르고 표가 보기 쉽다',improve:'개선할 점',improveT:'결론을 먼저 말하면 더 잘 전달된다',
 search:'회사명·직종으로 찾기',resN:'모집 {n}건 (회원 기업)',filters:['전체','교류회','워크숍','인턴'],jobsNote:'직업소개 허가를 받기 전까지는 각 기업의 지원 페이지로 안내해요.',
 apply:'지원하기',applied:'지원 완료',paid:'유급',recTag:'실적표에 남음',free:'무료',
@@ -178,7 +201,8 @@ jobs:[
 ['j13','intern','아오바 식품','아','매장 만들기 어시스턴트','1월~ · 주 3일','시나가와',['paid','rec']]]}
 };
 
-const S={lang:'ja',mode:'student',tab:'home',filter:'all',applied:{},saved:{},booked:{},share:true,cert:false,pt:8,sent:false,edits:{ja:{},ko:{}},toast:'',sheet:null,sheetStep:'confirm',heroOpen:true};
+const S={lang:'ja',mode:'student',tab:'home',filter:'all',applied:{},saved:{},booked:{},share:true,cert:false,pt:8,sent:false,edits:{ja:{},ko:{}},toast:'',sheet:null,sheetStep:'confirm',heroOpen:true,thread:null,typing:null,draft:'',calM:0,selDay:'12-9',extra:[],
+msgs:{c1:[{f:'c',k:'c1_0'},{f:'s',k:'c1_1'},{f:'c',k:'c1_2'}],c2:[{f:'c',k:'c2_0'}],c3:[{f:'c',k:'c3_0'}],k2:[{f:'s',k:'k2_0'}]},unread:{c2:1,c3:1,k2:1}};
 const app=document.getElementById('app');
 let tt;
 
@@ -242,10 +266,7 @@ function home(t){
   <div class="row muted" style="justify-content:space-between"><span>${t.left}</span><b style="color:#173332">${total>28?'−'+(total-28):28-total}h</b></div></div></div>
   <div class="row" style="gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;background:${ab};color:${af};transition:background .3s">${ic(I.warn,18)}<span style="font-size:12px;font-weight:500;line-height:1.55">${at}</span></div>
   <button data-act="shift" style="border:1.5px dashed ${TEAL};background:#fff;color:${TEAL};border-radius:14px;padding:11px;font-size:12px;font-weight:700">${S.pt>8?t.reset:t.addShift}</button></div>
-  <div class="col" style="gap:4px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="h16">${t.nextTitle}</span><button class="link" data-act="noop">${t.seeAll}</button></div>
-  ${t.ev.map((e,i)=>`<div class="row" style="gap:12px;padding:10px 0"><span style="width:44px;height:44px;border-radius:50%;background:${evs[i][0]};display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic(evs[i][2],20,evs[i][1])}</span>
-  <span class="col" style="flex:1;gap:2px;min-width:0"><span style="font-size:14px;font-weight:700">${e[1]}</span><span class="muted" style="font-size:12px">${e[2]}</span></span>
-  <span style="font-size:11px;font-weight:700;color:${evs[i][1]};background:${evs[i][0]};padding:3px 9px;border-radius:999px;flex-shrink:0">${e[0]}</span></div>`).join('')}</div>
+  ${calendar(t)}
   <div class="card" style="gap:10px"><div class="row" style="gap:10px"><div style="width:40px;height:40px;border-radius:12px;background:#FCEDB8;color:#5B4300;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">${t.fbInitial}</div>
   <div class="col" style="gap:1px"><span style="font-size:15px;font-weight:900">${t.fbTitle}</span><span class="muted" style="font-size:11px">${t.fbFrom}</span></div></div>
   <div class="white col" style="gap:3px"><span style="font-size:11px;font-weight:700;color:${TEAL}">${t.good}</span><span style="font-size:13px">${t.goodT}</span></div>
@@ -263,8 +284,9 @@ function jobs(t){
   <div class="col" style="flex:1;gap:2px;min-width:0"><span class="muted" style="font-size:11px">${j[2]}${t.sep}${tl[j[1]]}</span><span style="font-size:15px;font-weight:700;line-height:1.4">${j[4]}</span></div>
   <button data-act="save:${j[0]}" aria-label="save" style="border:0;background:none;padding:10px;margin:-10px -6px 0 0;align-self:flex-start">${ic(I.bookmark,20,TEAL,2,sv?TEAL:'none')}</button></div>
   <div class="row muted" style="gap:6px;font-size:12px">${ic(I.cal,14)}${j[5]}${t.sep}${j[6]}</div>
-  <div class="row" style="justify-content:space-between;gap:8px"><div class="row" style="gap:6px;flex-wrap:wrap">${j[7].map(b=>`<span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;background:#fff;color:#5B4300">${bt[b]}</span>`).join('')}</div>
-  <button class="pill" data-act="open:${j[0]}" style="flex-shrink:0;padding:10px 16px;font-size:12px;background:${ap?'#fff':TEAL};color:${ap?TEAL:CREAM}">${ap?t.applied:t.apply}</button></div></div>`}).join('');
+  <div class="row" style="gap:6px;flex-wrap:wrap">${j[7].map(b=>`<span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;background:#fff;color:#5B4300">${bt[b]}</span>`).join('')}</div>
+  <div class="row" style="gap:8px"><button class="pill row" data-act="ask:${j[0]}" style="flex:1;justify-content:center;gap:6px;padding:11px;font-size:12px;background:#fff;color:${TEAL};border:1.5px solid ${TEAL}">${ic(I.talk,15)}${t.ask}</button>
+  <button class="pill" data-act="open:${j[0]}" style="flex:1;padding:11px;font-size:12px;background:${ap?'#fff':TEAL};color:${ap?TEAL:CREAM};border:1.5px solid ${TEAL}">${ap?t.applied:t.apply}</button></div></div>`}).join('');
   return `<label class="row" style="gap:10px;background:#F6F2EB;border-radius:16px;padding:13px 14px">${ic(I.search,18,'#5A6B69')}<input placeholder="${t.search}"></label>
   <div class="hs">${chips}</div><span class="muted" style="font-size:12px;padding:0 4px">${t.resN.replace('{n}',cnt(S.filter))}</span>${list}<span class="muted" style="font-size:11px;line-height:1.55;padding:0 4px">${t.jobsNote}</span>`;
 }
@@ -292,8 +314,13 @@ function record(t){
 }
 
 function talk(t){
+  if(S.thread)return chatView(t);
   const avs=['#DDF1EA','#FCEDB8','#FBE6DA'];
-  return `<div class="hs" style="gap:16px;padding:2px 20px">${t.senpai.map((p,i)=>`<div class="col" style="align-items:center;gap:6px;flex-shrink:0;width:70px">
+  return `<div class="row" style="gap:10px;background:#DDF1EA;border-radius:18px;padding:12px 14px;align-items:flex-start">${ic(I.talk,18,TEAL)}<span style="font-size:12px;font-weight:500;color:${TEAL};line-height:1.55">${t.chatIntro}</span></div>
+  <span class="h16">${t.coChats}</span>
+  <div class="col" style="background:#F6F2EB;border-radius:22px;overflow:hidden">${threadList(t,['c1','c2','c3',...S.extra])}</div>
+  <span class="h16" style="margin-top:4px">${t.senpaiSec}</span>
+  <div class="hs" style="gap:16px;padding:2px 20px">${t.senpai.map((p,i)=>`<div class="col" style="align-items:center;gap:6px;flex-shrink:0;width:70px">
   <div style="width:64px;height:64px;border-radius:50%;padding:3px;background:${S.booked[i]?'#F5C842':MINT}"><div class="av" style="width:100%;height:100%;background:${avs[i]};border:3px solid #fff;font-size:20px">${p[0]}</div></div>
   <span style="font-size:11px;font-weight:500">${p[1]}</span></div>`).join('')}</div>
   ${t.senpai.map((p,i)=>{const b=S.booked[i];return `<div class="row" style="background:#F6F2EB;border-radius:22px;padding:14px 16px;gap:12px">
@@ -349,10 +376,11 @@ function cbill(t){
 }
 
 function nav(t){
-  const keys=S.mode==='company'?['chome','cposts','crecord','cbill']:['home','jobs','record','talk','me'];
+  const keys=S.mode==='company'?['chome','cposts','cchat','crecord','cbill']:['home','jobs','record','talk','me'];
+  const unr=k=>k==='talk'?['c1','c2','c3',...S.extra].reduce((a,i)=>a+(S.unread[i]||0),0):k==='cchat'?(S.unread.k1||0)+(S.unread.k2||0):0;
   return `<nav>${keys.map(k=>{const on=S.tab===k,key=k==='record';
   const col=on||key?TEAL:'#6B7A78',pill=key?(on?TEAL:'#DDF1EA'):(on?'#DDF1EA':'transparent'),icc=key?(on?CREAM:TEAL):(on?TEAL:'#6B7A78');
-  return `<button data-act="tab:${k}" style="color:${col}"><span class="ic" style="background:${pill};color:${icc}">${ic(I[k],22)}</span><span class="lb" style="font-weight:${on?700:500}">${t.tabs[k]}</span></button>`}).join('')}</nav>`;
+  return `<button data-act="tab:${k}" style="color:${col}"><span class="ic" style="background:${pill};color:${icc}">${ic(I[k],22)}</span><span class="lb" style="font-weight:${on?700:500}">${t.tabs[k]}</span>${unr(k)?`<span style="position:absolute;top:0;left:calc(50% + 10px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:${TERRA};color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center">${unr(k)}</span>`:''}</button>`}).join('')}</nav>`;
 }
 
 function sheet(t){
@@ -374,15 +402,86 @@ function sheet(t){
 
 function setHero(open){if(S.heroOpen===open)return;S.heroOpen=open;app.classList.toggle('hc',!open);const b=app.querySelector('.hbtn span');if(b)b.textContent=open?D[S.lang].heroClose:D[S.lang].heroOpen}
 function onScroll(e){if(S.mode!=='student'||S.tab!=='home')return;const y=e.target.scrollTop;if(y>40)setHero(false)}
-const PAGES={home,jobs,record,talk,me,chome,cposts,crecord,cbill};
+const PAL=[[TEAL,CREAM],['#FCEDB8','#5B4300'],['#DDF1EA',TEAL],['#FBE6DA','#9A4320']];
+function coLogo(t,name){const cos=[...new Set(t.jobs.map(j=>j[2]))];const i=cos.indexOf(name);return PAL[(i<0?0:i)%4]}
+const TMAP={j2:'c1',j13:'c1',j8:'c2',j11:'c2',j3:'c3'};
+function meta(t,id){
+  if(t.th[id])return{name:t.th[id][0],sub:t.th[id][1],co:id[0]==='c'};
+  const j=t.jobs.find(x=>x[0]===id.slice(2));return{name:j?j[2]:'',sub:j?j[4]:'',co:true};
+}
+function msgText(t,m){if(m.text)return m.text;const k=m.k;
+  if(k.startsWith('cR_'))return t.cR[+k.slice(3)];if(k.startsWith('sQ_'))return t.sQ[+k.slice(3)];if(k.startsWith('cQ_'))return t.cQ[+k.slice(3)];
+  if(k==='cGen')return t.cGen;if(k==='sR')return t.sR;return t.msg[k]||''}
+function msgsOf(id){if(id==='k1')return S.msgs.c1;if(!S.msgs[id])S.msgs[id]=[{f:'c',k:'x_0'}];return S.msgs[id]}
+function threadList(t,ids){
+  const self=S.mode==='company'?'c':'s';
+  return ids.map((id,i)=>{const m=meta(t,id),ms=msgsOf(id),last=ms[ms.length-1],u=S.unread[id]||0;
+  const lg=m.co?coLogo(t,m.name):['#9FD9C6',TEAL];
+  return `<button data-act="thread:${id}" class="row" style="border:0;background:none;text-align:left;gap:12px;padding:14px 16px;${i?'border-top:1px solid #E6DECF;':''}">
+  <span style="width:46px;height:46px;border-radius:${m.co?'14px':'50%'};background:${lg[0]};color:${lg[1]};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0">${m.name[0]}</span>
+  <span class="col" style="flex:1;gap:3px;min-width:0"><span class="row" style="gap:6px"><span style="font-size:14px;font-weight:700;color:#173332">${m.name}</span><span class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.sub}</span></span>
+  <span style="font-size:12px;color:${u?'#173332':'#5A6B69'};font-weight:${u?700:400};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last&&last.f===self?t.youL:''}${last?msgText(t,last):''}</span></span>
+  ${u?`<span style="min-width:22px;height:22px;border-radius:999px;background:#F5C842;color:#173332;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">${u}</span>`:''}</button>`}).join('');
+}
+function chatView(t){
+  const id=S.thread,m=meta(t,id),self=S.mode==='company'?'c':'s',lg=m.co?coLogo(t,m.name):['#9FD9C6',TEAL];
+  const bubbles=msgsOf(id).map(x=>{const me=x.f===self;return `<div class="row" style="justify-content:${me?'flex-end':'flex-start'}"><div class="bub" style="background:${me?TEAL:'#F6F2EB'};color:${me?CREAM:'#173332'};border-bottom-${me?'right':'left'}-radius:6px">${esc(msgText(t,x))}</div></div>`}).join('');
+  return `<div class="row" style="gap:10px;padding-bottom:12px;border-bottom:1px solid #EFE8DA">
+  <button data-act="closeChat" aria-label="back" style="border:0;background:#F6F2EB;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic(I.back,18,TEAL,2.5)}</button>
+  <span style="width:40px;height:40px;border-radius:${m.co?'12px':'50%'};background:${lg[0]};color:${lg[1]};display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">${m.name[0]}</span>
+  <span class="col" style="gap:2px;min-width:0"><span style="font-size:15px;font-weight:900">${m.name}</span><span class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.sub}${m.co?t.sep+t.eta:''}</span></span></div>
+  <div class="col" style="gap:8px">${bubbles}
+  ${S.typing===id?`<div class="row"><div class="bub row" style="background:#F6F2EB;gap:5px;padding:13px 14px"><span class="dot"></span><span class="dot" style="animation-delay:.2s"></span><span class="dot" style="animation-delay:.4s"></span></div></div>`:''}</div>`;
+}
+function chatBar(t){
+  const qs=S.mode==='company'?t.cQ.map((q,i)=>['cQ_'+i,q]):t.sQ.map((q,i)=>['sQ_'+i,q]);
+  return `<div style="flex-shrink:0;background:#fff;border-top:1px solid #ECE5D9;padding:10px 0 10px;display:flex;flex-direction:column;gap:8px">
+  <div class="hs" style="margin:0;padding:0 16px">${qs.map(q=>`<button class="pill" data-act="q:${q[0]}" style="flex-shrink:0;padding:8px 12px;font-size:12px;background:#DDF1EA;color:${TEAL}">${q[1]}</button>`).join('')}</div>
+  <div class="row" style="gap:8px;padding:0 16px"><input id="chatIn" value="${esc(S.draft)}" placeholder="${t.inputPh}" style="flex:1;background:#F6F2EB;border-radius:999px;padding:11px 16px;font-size:16px">
+  <button data-act="msg" aria-label="${t.sendL}" style="border:0;width:42px;height:42px;border-radius:50%;background:${TEAL};display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic(I.sendI,18,CREAM,2)}</button></div></div>`;
+}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sendMsg(m){
+  const id=S.thread,self=S.mode==='company'?'c':'s';msgsOf(id).push(Object.assign({f:self},m));S.draft='';S.typing=id;render();
+  let rk;if(self==='s'){rk=m.k&&m.k.startsWith('sQ_')?'cR_'+m.k.slice(3):'cGen'}else rk='sR';
+  setTimeout(()=>{msgsOf(id).push({f:self==='s'?'c':'s',k:rk});S.typing=null;render()},1400);
+}
+function cchat(t){if(S.thread)return chatView(t);
+  return `<div class="row" style="gap:10px;background:#DDF1EA;border-radius:18px;padding:12px 14px;align-items:flex-start">${ic(I.talk,18,TEAL)}<span style="font-size:12px;font-weight:500;color:${TEAL};line-height:1.55">${t.chatIntro}</span></div>
+  <div class="col" style="background:#F6F2EB;border-radius:22px;overflow:hidden">${threadList(t,['k1','k2'])}</div>`}
+function evParse(j){const d=j[5].match(/(\d+)\/(\d+)/),tm=j[5].match(/(\d+:\d+)/);return d?[+d[1],+d[2],tm?tm[1]:'',j[4],j[1]]:null}
+function calendar(t){
+  const evs=t.evBase.map(e=>e.slice());
+  t.jobs.forEach(j=>{if(S.applied[j[0]]){const e=evParse(j);if(e)evs.push(e)}});
+  t.slots.forEach((sl,i)=>{if(S.booked[i])evs.push([sl[0],sl[1],sl[2],t.mockWith.replace('{n}',t.senpai[i][2]),'talk'])});
+  const col={talk:TEAL,ws:'#C9900A',meet:TERRA,intern:'#4FA88C'};
+  const y=S.calM?2027:2026,mo=S.calM?1:12,first=new Date(y,mo-1,1).getDay(),dim=new Date(y,mo,0).getDate();
+  const cells=[];for(let i=0;i<first;i++)cells.push('<span></span>');
+  for(let d=1;d<=dim;d++){const key=mo+'-'+d,de=evs.filter(e=>e[0]===mo&&e[1]===d),sel=S.selDay===key,today=mo===12&&d===3,wk=(first+d-1)%7;
+    cells.push(`<button data-act="day:${key}" class="col" style="align-items:center;gap:3px;padding:3px 0"><span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:${sel||de.length?700:500};background:${sel?TEAL:'transparent'};color:${sel?CREAM:wk===0?TERRA:'#173332'};${today&&!sel?'box-shadow:inset 0 0 0 1.5px '+TEAL:''}">${d}</span>
+    <span class="row" style="gap:2px;height:5px">${de.slice(0,3).map(e=>`<span style="width:5px;height:5px;border-radius:50%;background:${col[e[4]]}"></span>`).join('')}</span></button>`)}
+  const [sm,sd]=S.selDay.split('-').map(Number),list=evs.filter(e=>e[0]===sm&&e[1]===sd).sort((a,b)=>a[2]<b[2]?-1:1);
+  return `<div class="card cal" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="h16">${t.calTitle}</span>
+  <span class="row" style="gap:4px"><button data-act="calM:0" aria-label="prev" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:${S.calM?1:.3}">${ic(I.back,16,TEAL,2.5)}</button>
+  <span style="font-size:13px;font-weight:700;min-width:92px;text-align:center">${t.ym.replace('{y}',y).replace('{m}',mo)}</span>
+  <button data-act="calM:1" aria-label="next" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:${S.calM?.3:1}">${ic(I.chev,16,TEAL,2.5)}</button></span></div>
+  <div style="background:#fff;border-radius:18px;padding:10px 6px">
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:#5A6B69;margin-bottom:4px">${t.wd.map((w,i)=>`<span style="color:${i===0?TERRA:'#5A6B69'}">${w}</span>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr)">${cells.join('')}</div></div>
+  <div class="col" style="gap:8px">${list.length?list.map(e=>`<div class="row" style="background:#fff;border-radius:14px;padding:11px 12px;gap:10px"><span style="width:4px;align-self:stretch;border-radius:4px;background:${col[e[4]]}"></span>
+  <span style="font-size:12px;font-weight:700;color:#5A6B69;min-width:40px">${e[2]}</span><span style="font-size:13px;font-weight:700;flex:1">${e[3]}</span></div>`).join('')
+  :`<span class="muted" style="font-size:12px;padding:4px 2px">${t.noEv}</span>`}</div>
+  <span class="muted" style="font-size:11px">${t.calNote}</span></div>`;
+}
+const PAGES={home,jobs,record,talk,me,chome,cposts,cchat,crecord,cbill};
 let lastTab=null;
 function render(){
   const t=D[S.lang];
-  const m=app.querySelector('main');const st=m&&lastTab===S.tab?m.scrollTop:0;
+  const m=app.querySelector('main');const st=m&&lastTab===S.tab&&!S.thread?m.scrollTop:0;
   app.className=S.lang+(S.heroOpen?'':' hc');document.documentElement.lang=S.lang;
-  app.innerHTML=header(t)+`<main class="sc">${PAGES[S.tab](t)}</main>`+nav(t)+
+  app.innerHTML=header(t)+`<main class="sc">${PAGES[S.tab](t)}</main>`+(S.thread?chatBar(t):nav(t))+
   (S.toast?`<div class="toast">${ic(I.check,16,MINT,3)}${S.toast}</div>`:'')+sheet(t);
-  const mm=app.querySelector('main');mm.scrollTop=st;lastTab=S.tab;
+  const mm=app.querySelector('main');mm.scrollTop=S.thread?mm.scrollHeight:st;lastTab=S.tab;
   mm.addEventListener('scroll',onScroll,{passive:true});
 }
 
@@ -392,7 +491,14 @@ app.addEventListener('click',e=>{
   switch(a){
     case 'hero':setHero(!S.heroOpen);return;
     case 'lang':S.lang=v;break;
-    case 'tab':S.tab=v;break;
+    case 'tab':S.tab=v;S.thread=null;break;
+    case 'thread':S.thread=v;S.unread[v]=0;S.draft='';break;
+    case 'closeChat':S.thread=null;break;
+    case 'ask':{const id=TMAP[v]||('x_'+v);if(!TMAP[v]&&!S.extra.includes(id))S.extra.push(id);S.tab='talk';S.thread=id;S.unread[id]=0;break}
+    case 'q':sendMsg({k:v});return;
+    case 'msg':{const x=(S.draft||'').trim();if(!x)return;sendMsg({text:x});return}
+    case 'day':S.selDay=v.replace(/\D*$/,'');break;
+    case 'calM':S.calM=+v;S.selDay=v==='1'?'1-8':'12-9';break;
     case 'go':S.tab='jobs';S.filter=v;break;
     case 'filter':S.filter=v;break;
     case 'save':S.saved[v]=!S.saved[v];break;
@@ -403,14 +509,15 @@ app.addEventListener('click',e=>{
     case 'share':S.share=!S.share;break;
     case 'cert':S.cert=!S.cert;if(S.cert){render();flash(t.tCert);return}break;
     case 'shift':S.pt=S.pt>8?8:12;break;
-    case 'toCompany':S.mode='company';S.tab='chome';break;
-    case 'toStudent':S.mode='student';S.tab='home';break;
+    case 'toCompany':S.mode='company';S.tab='chome';S.thread=null;break;
+    case 'toStudent':S.mode='student';S.tab='home';S.thread=null;break;
     case 'send':S.sent=!S.sent;if(S.sent){render();flash(t.tSent);return}break;
     default:return;
   }
   render();
 });
-app.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.field;if(f!==undefined)S.edits[S.lang][f]=e.target.value});
+app.addEventListener('input',e=>{if(e.target.id==='chatIn'){S.draft=e.target.value;return}const f=e.target.dataset&&e.target.dataset.field;if(f!==undefined)S.edits[S.lang][f]=e.target.value});
+app.addEventListener('keydown',e=>{if(e.target.id==='chatIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const x=(S.draft||'').trim();if(x)sendMsg({text:x})}});
 render();
 </script>
 </body>
